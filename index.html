@@ -2,8 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LEXORA</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7C9A82"><link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" id="tc" content="#7C9A82"><script>try{var _t=localStorage.getItem("lexora-theme");if(_t==="dark"||_t==="light"){document.documentElement.setAttribute("data-theme",_t);if(_t==="dark")document.getElementById("tc").content="#171B16"}else if(matchMedia("(prefers-color-scheme:dark)").matches)document.getElementById("tc").content="#171B16"}catch(e){}</script><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#F5F0E6;--fg:#2B2D26;--mut:#8C8D7F;--card:#FDFBF6;--line:rgba(70,80,55,.1);--gold:#5F8368;--nav:#FBF8F1;--navfg:#2B2D26;--btn:#7C9A82;--btnfg:#fff;--sh:0 4px 22px rgba(110,95,60,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171B16;--fg:#ECEFE6;--mut:#9AA093;--card:#21261F;--line:rgba(236,239,230,.1);--gold:#9CC3A5;--nav:#1B201A;--navfg:#ECEFE6;--sh:none}}
@@ -58,12 +57,24 @@ body.auth{display:block}body.auth aside{display:none}body.auth main{margin:0;pad
 @media(min-width:900px){.aw{grid-template-columns:1fr 1fr}.ap{display:flex;flex-direction:column;justify-content:space-between;padding:56px;background:linear-gradient(160deg,#7C9A82,#557A60);color:#fff}.brand2{font:800 40px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.04em}.tl{font:700 42px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0 0 16px}.mb{display:none}}
 .dtl{white-space:pre-line;font-size:13px;padding-top:4px}summary{cursor:pointer}.sb{flex-wrap:nowrap;padding:4px 0}.sb input[type=checkbox]{width:20px;height:20px}
 .tw{overflow-x:auto;padding:12px 18px}table{width:100%;min-width:820px;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}td select{margin:0;min-width:130px}.ket{max-width:220px;white-space:pre-line}main{min-width:0}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pjs-400.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/pjs-500.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/pjs-600.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/pjs-700.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/pjs-800.woff2) format("woff2")}
+html{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body,aside,.card,input,select,textarea{transition:background-color .25s,color .25s,border-color .25s}
+.tgl{background:none;border:1px solid var(--line);color:var(--fg);font:inherit;font-weight:600;font-size:13px;border-radius:99px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center;white-space:nowrap}.tgl:hover{border-color:var(--btn)}
+#thf{display:none}body.auth #thf{display:flex;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:20;background:var(--card)}
+#ofl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;background:#8A6A1F;color:#fff;font-size:12px;font-weight:600;padding:7px 14px;border-radius:99px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:90vw;text-align:center}#ofl.on{display:block}
+:root[data-theme=dark] .pill:not(.High):not(.Medium):not(.Low):not(.dt){color:#D6E2D0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pill:not(.High):not(.Medium):not(.Low):not(.dt){color:#D6E2D0}}
 </style>
 <link rel="icon" type="image/png" href="./Lexora%20Books%20Emblem.png">
 </head>
  <body>
-<aside id="nav"></aside><main id="app"></main><div id="modal"></div><div id="toast" style="position:fixed;right:16px;bottom:16px;color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;opacity:0;transition:opacity .3s;z-index:30;pointer-events:none;max-width:80vw"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<button id="thf" class="tgl" data-a="theme" type="button"></button><div id="ofl" role="status"></div><aside id="nav"></aside><main id="app"></main><div id="modal"></div><div id="toast" style="position:fixed;right:16px;bottom:16px;color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;opacity:0;transition:opacity .3s;z-index:30;pointer-events:none;max-width:80vw"></div>
+<script src="supabase.js"></script>
 <script>
 const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -84,7 +95,34 @@ const fresh=()=>({tasks:[],events:[],apps:[],me:{name:'',uni:'',sem:7},car:{targ
 let S=fresh(),tab='dash',sub='list',cv={d:new Date(),v:'month'},fl={c:'All',s:'All'},M=null,doc=null,tm;
 const by=(a,i)=>a.find(x=>x.id==i);
 function toast(m,bad){const t=$('#toast');t.textContent=m;t.style.background=bad?'#B5483C':'var(--btn)';t.style.opacity=1;clearTimeout(toast.t);if(!bad)toast.t=setTimeout(()=>t.style.opacity=0,1800)}
-async function doSave(){if(!(U&&sb))return;try{const {error}=await sb.from('workspaces').upsert({user_id:U.id,data:S,updated_at:new Date().toISOString()});toast(error?'Save failed: '+error.message:'Saved ✓',!!error)}catch(e){toast('Save failed: '+e.message,1)}}
+
+/* ===== Tema gelap/terang ===== */
+const TM={auto:['🌓','Otomatis'],light:['☀️','Terang'],dark:['🌙','Gelap']};
+const thGet=()=>{try{const v=localStorage.getItem('lexora-theme');return TM[v]?v:'auto'}catch(e){return'auto'}};
+const isDark=()=>{const m=thGet();return m=='dark'||(m=='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)};
+function applyTheme(){const m=thGet(),r=document.documentElement;m=='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',m);const c=document.getElementById('tc');if(c)c.content=isDark()?'#171B16':'#7C9A82';const f=$('#thf');if(f)f.innerHTML=`<span>${TM[m][0]}</span>Tema: ${TM[m][1]}`}
+function cycleTheme(){const o=['auto','light','dark'],n=o[(o.indexOf(thGet())+1)%3];try{localStorage.setItem('lexora-theme',n)}catch(e){}applyTheme();render();toast('Tema: '+TM[n][1])}
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(thGet()=='auto')applyTheme()})}catch(e){}
+/* ===== Pasang sebagai aplikasi ===== */
+let ipE=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ipE=e;render()});addEventListener('appinstalled',()=>{ipE=null;render();toast('LEXORA terpasang ✓')});
+const standalone=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+/* ===== Offline: salinan data di perangkat ===== */
+const LK=id=>'lexora-ws-'+id;
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+function ofl(){const o=$('#ofl');if(!o)return;const off=!navigator.onLine,w=U&&lsGet(LK(U.id))?.dirty;o.textContent=off?'Mode offline'+(w?' · perubahan tersimpan di perangkat':''):'';o.className=off?'on':''}
+let saving=false;
+async function doSave(){if(!U)return;const at=new Date().toISOString();lsSet(LK(U.id),{data:S,at,dirty:true});
+ if(!(sb&&navigator.onLine)){ofl();return toast('Tersimpan di perangkat (offline) ✓')}
+ if(saving){clearTimeout(tm);tm=setTimeout(doSave,600);return}saving=true;
+ try{const {error}=await sb.from('workspaces').upsert({user_id:U.id,data:S,updated_at:at});
+  if(error){ofl();toast('Tersimpan di perangkat. Sinkron nanti: '+error.message,1)}else{lsSet(LK(U.id),{data:S,at,dirty:false});toast('Saved ✓')}
+ }catch(e){toast('Tersimpan di perangkat. Sinkron saat online ✓')}
+ saving=false;ofl()}
+async function syncPending(){if(!U||!sb||!navigator.onLine)return;const c=lsGet(LK(U.id));if(!c?.dirty)return;
+ try{const {data:ss}=await sb.auth.getSession();if(!ss.session){toast('Login ulang untuk sinkron data offline',1);return}}catch(e){return}
+ await doSave()}
 function save(){clearTimeout(tm);tm=setTimeout(doSave,300)}
 const bar=v=>`<div class="bar"><i style="width:${v}%"></i></div>`,emp=t=>`<p class="mut">${t}</p>`;
 const opt=(a,v)=>a.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('');
@@ -152,9 +190,17 @@ const SUPABASE_URL='https://pgvohcblwdmtuwxgnijn.supabase.co',SUPABASE_KEY='sb_p
 const PROXY=false; /* GitHub Pages tidak punya proxy: koneksi langsung ke Supabase */
 let sb=null;try{if(!SUPABASE_URL.includes('PASTE'))sb=supabase.createClient(PROXY?location.origin+'/sb':new URL(SUPABASE_URL.trim()).origin,SUPABASE_KEY.trim())}catch(e){}
 let U=null,am='login',amsg='',rcode='';
-async function loadUser(u){U={id:u.id,email:u.email,name:u.user_metadata?.full_name||''};let o=null;
- try{const {data,error}=await sb.from('workspaces').select('data').maybeSingle();if(error)toast('Load failed: '+error.message,1);o=data?.data}catch(e){toast('Load failed: '+e.message,1)}
- S={...fresh(),...(o||{})};if(!S.me.name)S.me.name=U.name;if(!o)save()}
+async function loadUser(u){U={id:u.id,email:u.email,name:u.user_metadata?.full_name||''};lsSet('lexora-last',U);
+ const loc=lsGet(LK(U.id));let o=null,ok=false,ra=null;
+ try{const {data,error}=await sb.from('workspaces').select('data,updated_at').maybeSingle();if(error)toast('Load failed: '+error.message,1);else{ok=true;o=data?.data;ra=data?.updated_at}}catch(e){}
+ if(ok){
+  if(loc?.dirty&&(!ra||new Date(loc.at)>new Date(ra))){o=loc.data}   /* perubahan offline lebih baru -> dipakai & disinkron */
+  S={...fresh(),...(o||{})};if(!S.me.name)S.me.name=U.name;
+  if(!o||(loc?.dirty&&o===loc.data))save();else lsSet(LK(U.id),{data:S,at:ra||new Date().toISOString(),dirty:false});
+ }else{
+  /* gagal memuat (offline/error): pakai salinan perangkat, JANGAN menimpa data server */
+  if(loc?.data){S={...fresh(),...loc.data};toast('Memakai data tersimpan di perangkat')}else{S=fresh();if(!S.me.name)S.me.name=U.name}
+ }}
 async function authSubmit(f){const d=Object.fromEntries(new FormData(f)),em=(d.email||'').trim().toLowerCase();amsg='';
  if(!sb){amsg='Fill in SUPABASE_URL and SUPABASE_KEY at the top of the script first.';return render()}
  try{
@@ -169,20 +215,20 @@ function authView(){
  const b=`<h2>${T[am]}</h2>${sb?'':'<p class="note">Supabase isn’t configured yet. Fill in SUPABASE_URL and SUPABASE_KEY at the top of the script.</p>'}${amsg?`<p class="gold" style="margin:0">${amsg}</p>`:''}<form data-f="auth" class="g">${am=='register'?'<label>Full name<input name="name" required autocomplete="name"></label>':''}${am!='reset'?'<label>Email<input name="email" type="email" required autocomplete="email"></label>':''}${am!='forgot'?`<label>${am=='reset'?'New password':'Password'}<input name="password" type="password" minlength="6" required></label>`:''}${am=='register'?'<label>Confirm password<input name="confirm" type="password" minlength="6" required></label>':''}<button class="btn lg">${B[am]}</button></form><div class="row" style="justify-content:space-between">${am=='login'?'<button class="lk" data-a="am" data-i="register">Create account</button><button class="lk" data-a="am" data-i="forgot">Forgot password?</button>':'<button class="lk" data-a="am" data-i="login">Back to sign in</button>'}</div>`;
  $('#app').innerHTML=`<div class="aw"><div class="ap"><div class="brand2">lexora<span style="opacity:.7">.</span></div><div><p class="tl">Organize Your Present.<br>Shape Your Future.</p><p style="max-width:360px;opacity:.85">A private workspace for law students: tasks, thesis, internships and career in one place.</p></div><span></span></div><div class="af"><div class="afi"><div class="mb">lexora<span>.</span></div>${b}</div></div></div>`}
 function render(){
- document.body.className=U&&!rcode?'':'auth';if(!U||rcode){$('#nav').innerHTML='';$('#modal').className='';return authView()}
- $('#nav').innerHTML=`<div class="brand">lexora<span>.</span></div>`+NAV.map(([k,i,l])=>`<button class="${tab==k?'on':''}" data-a="tab" data-i="${k}"><span>${i}</span>${l}</button>`).join('')+'<button data-a="logout" style="margin-top:auto"><span>🚪</span>Logout</button>';
+ applyTheme();ofl();document.body.className=U&&!rcode?'':'auth';if(!U||rcode){$('#nav').innerHTML='';$('#modal').className='';return authView()}
+ $('#nav').innerHTML=`<div class="brand">lexora<span>.</span></div>`+NAV.map(([k,i,l])=>`<button class="${tab==k?'on':''}" data-a="tab" data-i="${k}"><span>${i}</span>${l}</button>`).join('')+`<button data-a="theme" style="margin-top:auto"><span>${TM[thGet()][0]}</span>Tema: ${TM[thGet()][1]}</button>`+(ipE&&!standalone()?'<button data-a="install"><span>📲</span>Pasang aplikasi</button>':'')+'<button data-a="logout"><span>🚪</span>Logout</button>';
  const V={dash,plan,thesis,intern,prof};$('#app').innerHTML=V[tab]();
  const m=$('#modal');m.className=M?'on':'';m.innerHTML=M?`<form data-f="modal"><div class="row"><h3 style="margin:0">${M.t}</h3><button type="button" class="ic sp" data-a="close">✕</button></div>${M.fs.map(f=>fld(f,M.init[f.k]??'')).join('')}<button class="btn">Save</button></form>`:''}
 const pf=v=>{const[i,id]=v.split(':');return[S.th.ch[i],by(S.th.ch[i].files,id)]};
-const A={openP:async v=>{const w=window.open('','_blank'),[,f]=pf(v),{data,error}=await sb.storage.from('thesis').createSignedUrl(f.path,300);if(error){w?.close();return toast('Gagal membuka: '+error.message,1)}if(w)w.location=data.signedUrl;else location.href=data.signedUrl},
- delP:async v=>{const[c,f]=pf(v);if(!confirm('Hapus '+f.name+'?'))return;const {error}=await sb.storage.from('thesis').remove([f.path]);if(error)return toast('Gagal hapus: '+error.message,1);c.files=c.files.filter(x=>x!==f);save();render()},am:i=>{am=i;amsg='';render()},rdone:()=>{rcode='';render()},logout:async()=>{clearTimeout(tm);if(U&&sb){try{await sb.from('workspaces').upsert({user_id:U.id,data:S})}catch(e){}await sb.auth.signOut()}U=null;S=fresh();M=null;tab='dash';am='login';amsg='';render()},tab:i=>{tab=i;render();scrollTo(0,0)},sub:i=>{sub=i;render()},close:()=>{M=null;render()},mv:i=>{const d=new Date(cv.d);if(cv.v=='month'){d.setDate(1);d.setMonth(d.getMonth()+ +i)}else d.setDate(d.getDate()+7* +i);cv.d=d;render()},view:i=>{cv.v=i;render()},
+const A={theme:()=>cycleTheme(),install:async()=>{if(!ipE)return;ipE.prompt();try{await ipE.userChoice}catch(e){}ipE=null;render()},openP:async v=>{if(!navigator.onLine)return toast('Buka PDF butuh koneksi internet',1);const w=window.open('','_blank'),[,f]=pf(v),{data,error}=await sb.storage.from('thesis').createSignedUrl(f.path,300);if(error){w?.close();return toast('Gagal membuka: '+error.message,1)}if(w)w.location=data.signedUrl;else location.href=data.signedUrl},
+ delP:async v=>{if(!navigator.onLine)return toast('Hapus PDF butuh koneksi internet',1);const[c,f]=pf(v);if(!confirm('Hapus '+f.name+'?'))return;const {error}=await sb.storage.from('thesis').remove([f.path]);if(error)return toast('Gagal hapus: '+error.message,1);c.files=c.files.filter(x=>x!==f);save();render()},am:i=>{am=i;amsg='';render()},rdone:()=>{rcode='';render()},logout:async()=>{clearTimeout(tm);if(U){const c=lsGet(LK(U.id));if(sb&&navigator.onLine&&c?.dirty){try{await doSave()}catch(e){}}const c2=lsGet(LK(U.id));if(!c2?.dirty)lsDel(LK(U.id));lsDel('lexora-last');if(sb){try{await sb.auth.signOut()}catch(e){}}}U=null;S=fresh();M=null;tab='dash';am='login';amsg='';render()},tab:i=>{tab=i;render();scrollTo(0,0)},sub:i=>{sub=i;render()},close:()=>{M=null;render()},mv:i=>{const d=new Date(cv.d);if(cv.v=='month'){d.setDate(1);d.setMonth(d.getMonth()+ +i)}else d.setDate(d.getDate()+7* +i);cv.d=d;render()},view:i=>{cv.v=i;render()},
  addT:()=>openM('New task',TF,{category:'Academic',priority:'Medium',status:'To Do'},d=>S.tasks.push({id:uid(),...d})),editT:i=>{const t=by(S.tasks,i);openM('Edit task',TF,t,d=>Object.assign(t,d))},delT:i=>{S.tasks=S.tasks.filter(x=>x.id!=i);save();render()},
  addE:()=>openM('New event',EF,{kind:'Class',remind:'Yes',date:iso(new Date())},d=>S.events.push({id:uid(),...d})),delE:i=>{S.events=S.events.filter(x=>x.id!=i);save();render()},
  addN:i=>openM('Catatan '+CH[i].split(' – ')[0],[{k:'text',l:'Catatan',t:'area',r:1}],{},d=>(S.th.ch[i].ns||=[]).push({id:uid(),date:iso(new Date()),...d})),delN:v=>{const[i,id]=v.split(':');S.th.ch[i].ns=S.th.ch[i].ns.filter(x=>x.id!=id);save();render()},
  addG:()=>openM('Guidance note',GF,{date:iso(new Date())},d=>S.th.notes.push({id:uid(),...d})),delG:i=>{S.th.notes=S.th.notes.filter(x=>x.id!=i);save();render()},
  addA:()=>openM('New application',AF,{st:'Interested'},d=>S.apps.push({id:uid(),...d,h:[{s:d.st,at:iso(new Date())}]})),
  editA:i=>{const a=by(S.apps,i),o=a.st;openM('Edit application',AF,a,d=>{Object.assign(a,d);if(d.st!=o)a.h.push({s:d.st,at:iso(new Date())})})},delA:i=>{S.apps=S.apps.filter(x=>x.id!=i);save();render()},delI:i=>{S.car.items=S.car.items.filter(x=>x.id!=i);save();render()}};
-const C={pdf:async t=>{const f=t.files[0],i=+t.dataset.i;if(!f)return;
+const C={pdf:async t=>{const f=t.files[0],i=+t.dataset.i;if(!f)return;if(!navigator.onLine)return toast('Upload PDF butuh koneksi internet',1);
  if(!/\.pdf$/i.test(f.name))return toast('File harus PDF',1);if(f.size>10485760)return toast('Ukuran maksimal 10 MB',1);
  const id=uid(),path=`${U.id}/bab${i+1}/${id}.pdf`;toast('Mengupload…');
  const {error}=await sb.storage.from('thesis').upload(path,f,{contentType:'application/pdf'});
@@ -196,6 +242,13 @@ const F={auth:authSubmit,modal:f=>{M.cb(Object.fromEntries(new FormData(f)));M=n
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a]?.(b.dataset.i)});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c)C[t.dataset.c](t)});
 document.addEventListener('submit',e=>{e.preventDefault();F[e.target.dataset.f]?.(e.target)});
-(async()=>{if(sb){sb.auth.onAuthStateChange(e=>{if(e=='PASSWORD_RECOVERY'){am='reset';U=null;render()}});try{const {data}=await sb.auth.getSession();if(data.session&&am!='reset')await loadUser(data.session.user)}catch(e){}}render()})();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{let restored=false;
+ if(sb){sb.auth.onAuthStateChange(e=>{if(e=='PASSWORD_RECOVERY'){am='reset';U=null;render()}});
+  try{const {data}=await sb.auth.getSession();if(data.session&&am!='reset'){await loadUser(data.session.user);restored=true}}catch(e){}}
+ /* offline & sesi tidak bisa diperbarui: buka dari data perangkat */
+ if(!restored&&!U&&!navigator.onLine&&am!='reset'){const l=lsGet('lexora-last');if(l?.id){const c=lsGet(LK(l.id));if(c?.data){U=l;S={...fresh(),...c.data};toast('Mode offline: memakai data di perangkat')}}}
+ render()})();
+addEventListener('online',()=>{ofl();toast('Kembali online');syncPending()});addEventListener('offline',()=>{ofl();toast('Mode offline: data tetap tersimpan di perangkat')});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPending()});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
